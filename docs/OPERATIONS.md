@@ -46,6 +46,10 @@ binary:
 Do not replace a working 2.06 binary with a 2.07-built binary merely because
 the latter compiles. The table layouts differ.
 
+The temporary 2.06.01 deployment is built with
+`scripts/build-2.06.01.sh`. The script fails closed unless the parser submodule
+is pinned to `f6f1de31a9943dc8066f08ed48dc7b366c6e770d`.
+
 Advance the parser only when intentionally validating a new game schema:
 
 `git -C vendor/dmm-parser fetch origin && git -C vendor/dmm-parser checkout <verified-commit> && git add vendor/dmm-parser`

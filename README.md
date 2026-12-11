@@ -37,6 +37,14 @@ Build the release executable:
 
 The resulting binary is `target/release/dmm-mount-cli`.
 
+For the temporary Crimson Desert 2.06.01 deployment, use the guarded versioned
+builder:
+
+`scripts/build-2.06.01.sh`
+
+It refuses to build unless the parser submodule is exactly the verified 2.06
+revision and writes `dist/2.06.01/dmm-mount-2.06.01` with a provenance file.
+
 ## Usage
 
 `dmm-mount-cli --projection /path/to/bin64/dmm.stage --mod /path/to/first.field.json --mod /path/to/second.field.json`
