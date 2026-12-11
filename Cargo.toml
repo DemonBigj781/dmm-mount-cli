@@ -3,8 +3,8 @@ name = "dmm-mount-cli"
 version = "0.1.0"
 edition = "2024"
 description = "Standalone DMM runtime projection patcher"
-license = "LicenseRef-CDMTL-1.0"
+license-file = "LICENSE.txt"
 
 [dependencies]
-dmm-parser = { path = "../dmm-parser-latest" }
+dmm-parser = { path = "vendor/dmm-parser" }
 serde_json = "1.0"

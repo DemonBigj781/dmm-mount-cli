@@ -1,0 +1,3 @@
+[submodule "vendor/dmm-parser"]
+	path = vendor/dmm-parser
+	url = https://github.com/exodiaprivate-eng/dmm-parser.git

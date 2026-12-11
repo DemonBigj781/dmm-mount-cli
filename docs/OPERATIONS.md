@@ -33,9 +33,9 @@ manual projection.
 
 ## Upstream parser updates
 
-Updating `../dmm-parser-latest` automatically changes the parser consumed by
-the next build; no CLI source copy or merge is required. Before installing that
-new binary:
+Updating the `vendor/dmm-parser` submodule changes the parser consumed by the
+next build; no CLI source copy or merge is required. Before installing that new
+binary:
 
 1. Build and run unit tests.
 2. Apply it to a disposable staging projection.
@@ -45,3 +45,7 @@ new binary:
 
 Do not replace a working 2.06 binary with a 2.07-built binary merely because
 the latter compiles. The table layouts differ.
+
+Advance the parser only when intentionally validating a new game schema:
+
+`git -C vendor/dmm-parser fetch origin && git -C vendor/dmm-parser checkout <verified-commit> && git add vendor/dmm-parser`

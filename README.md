@@ -5,13 +5,13 @@
 Standalone Linux CLI for applying Field-JSON v3 table modules to an existing
 Definitive Mod Manager runtime projection.
 
-This project deliberately lives beside `dmm-parser-latest` instead of inside
-it. The parser checkout can update from upstream without overwriting or
-requiring manual reintegration of this CLI.
+This project keeps `dmm-parser` in `vendor/dmm-parser` as a Git submodule. The
+parser can update from upstream without overwriting or requiring manual
+reintegration of this CLI.
 
 ## Dependency model
 
-`Cargo.toml` consumes `../dmm-parser-latest` as a path dependency. The parser's
+`Cargo.toml` consumes `vendor/dmm-parser` as a path dependency. The parser's
 public Rust API remains the source of truth for table parsing, intent handling,
 2.06 named-index conversion, and serialization.
 
@@ -21,15 +21,19 @@ deployed binary was built from parser revision
 upstream 2.07 source compiles this CLI but cannot parse the installed 2.06 item
 table, so updating the parser checkout requires a staged compatibility test.
 
+Initialize dependencies after cloning:
+
+`git submodule update --init --recursive`
+
 ## Build and test
 
 Use one local compiler worker:
 
-`DMM_PARSER_GIT_REV=$(git -C ../dmm-parser-latest rev-parse HEAD) DMM_MOUNT_SOURCE_SHA256=$(sha256sum src/main.rs | awk '{print $1}') CARGO_BUILD_JOBS=1 cargo test --release -j1`
+`DMM_PARSER_GIT_REV=$(git -C vendor/dmm-parser rev-parse HEAD) DMM_MOUNT_SOURCE_SHA256=$(sha256sum src/main.rs | awk '{print $1}') CARGO_BUILD_JOBS=1 cargo test --release -j1`
 
 Build the release executable:
 
-`DMM_PARSER_GIT_REV=$(git -C ../dmm-parser-latest rev-parse HEAD) DMM_MOUNT_SOURCE_SHA256=$(sha256sum src/main.rs | awk '{print $1}') CARGO_BUILD_JOBS=1 cargo build --release -j1`
+`DMM_PARSER_GIT_REV=$(git -C vendor/dmm-parser rev-parse HEAD) DMM_MOUNT_SOURCE_SHA256=$(sha256sum src/main.rs | awk '{print $1}') CARGO_BUILD_JOBS=1 cargo build --release -j1`
 
 The resulting binary is `target/release/dmm-mount-cli`.
 

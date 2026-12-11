@@ -4,13 +4,13 @@ Last verified: 2026-12-11.
 
 ## Purpose
 
-This is the standalone sidecar for manual DMM runtime mounting. It intentionally
-does not vendor or modify upstream `dmm-parser` source.
+This is the standalone sidecar for manual DMM runtime mounting. It tracks
+upstream `dmm-parser` as a pinned Git submodule and does not modify its source.
 
 ## Project boundary
 
 - CLI implementation: `src/main.rs`
-- Parser dependency: sibling checkout `../dmm-parser-latest`
+- Parser dependency: Git submodule `vendor/dmm-parser`
 - Operations guide: `docs/OPERATIONS.md`
 - Installed executable: `/var/home/jack/bin/dmm-mount`
 

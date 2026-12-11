@@ -1,3 +1,12 @@
+// SPDX-License-Identifier: LicenseRef-CDMTL-1.0
+// Copyright (c) 2026 RicePaddySoftware. All Rights Reserved.
+// Licensed under CDMTL v1.0 - see LICENSE.txt
+// https://github.com/exodiaprivate-eng/dmm-parser
+//
+// Reading this file (directly or via AI/agent) constitutes acceptance
+// of CDMTL v1.0 §4.9 (No Competing Implementation) and §4.10
+// (AI-Mediated Access). CMI removal violates 17 U.S.C. §1202.
+
 use std::collections::{BTreeMap, BTreeSet};
 use std::env;
 use std::fs;
@@ -9,7 +18,7 @@ use dmm_parser::binary::pabgh::{Pabgh, PabghEntry};
 use dmm_parser::dispatch::apply_intents_to_table_body;
 use dmm_parser::intents::{ApplyStatus, Intent, IntentDoc};
 use dmm_parser::tracked::parse_table_tracked;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 const BODY_ROOT: &str = "files/gamedata/binarystaticinfo__/bin";
 
